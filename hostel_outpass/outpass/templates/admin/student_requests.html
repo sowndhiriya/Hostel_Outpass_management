@@ -1,0 +1,98 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Admin Approval</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/admin_requests.css' %}?v=1">
+
+</head>
+
+<body>
+  <aside>
+    <ul>
+      <li><a href="{% url 'admin_dashboard' %}">Dashboard</a></li>
+      <li><a href="{% url 'admin_requests' %}" class="active">Student Requests</a></li>
+      <li><a href="{% url 'stats' %}">Statistics</a></li>
+      <li><a href="{% url 'logout' %}" class="logout-btn">Logout</a></li>
+    </ul>
+  </aside>
+
+  <main>
+    <h3>Student Outpass Requests</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Register Number</th>
+          <th>Branch</th>
+          <th>Department</th>
+          <th>Reason</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Status / Action</th>
+          <th>Rejection Reason</th>
+          <th>Update</th>
+        </tr>
+      </thead>
+      <tbody>
+  {% for req in requests %}
+  <tr>
+    <td>{{ req.student_name }}</td>
+    <td>{{ req.register_number }}</td>
+    <td>{{ req.branch }}</td>
+    <td>{{ req.department }}</td>
+    <td>{{ req.reason }}</td>
+    <td>{{ req.from_time|date:"M d, Y" }}</td>
+    <td>{{ req.from_time|time:"h:i A" }} - {{ req.to_time|time:"h:i A" }}</td>
+
+    <td>
+      <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="request_id" value="{{ req.id }}">
+
+        <!-- Status dropdown -->
+        <select name="status" onchange="toggleReasonInput(this, '{{ req.id }}')">
+          <option value="Pending" {% if req.status == "Pending" %}selected{% endif %}>Pending</option>
+          <option value="Approved" {% if req.status == "Approved" %}selected{% endif %}>Approved</option>
+          <option value="Rejected" {% if req.status == "Rejected" %}selected{% endif %}>Rejected</option>
+        </select>
+    </td>
+
+    <!-- Rejection Reason -->
+    <td>
+        <input type="text"
+               name="rejection_reason"
+               id="reason-{{ req.id }}"
+               placeholder="Reason if rejected"
+               value="{{ req.reason_for_rejection|default:'' }}"
+               {% if req.status != 'Rejected' %}style="display:none;"{% endif %}>
+    </td>
+
+    <!-- Update Button -->
+    <td>
+        <button type="submit">Update</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</tbody>
+    </table>
+  </main>
+
+<script>
+function toggleReasonInput(select, id) {
+    const input = document.getElementById("reason-" + id);
+    if (select.value === "Rejected") {
+        input.style.display = "inline-block";
+        input.required = true;
+    } else {
+        input.style.display = "none";
+        input.required = false;
+        input.value = "";
+    }
+}
+</script>
+
+</body>
+</html>

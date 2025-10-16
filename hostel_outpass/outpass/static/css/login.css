@@ -1,0 +1,119 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;  /* ensures it covers full screen */
+  margin: 0;      /* remove default body margin */
+}
+
+
+/* Login card */
+.login-container {
+  padding: 30px 40px;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0px 8px 25px rgba(6, 6, 174, 0.2);
+  width: 350px;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-container h2 {
+  margin-bottom: 50px;
+  color: #333;
+
+}
+
+/* Messages */
+.messages {
+  margin-bottom: 15px;
+}
+.message {
+  background: #ffe3e3;
+  color: #b00020;
+  padding: 8px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+/* Form */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+
+.login-form label {
+  font-weight: bold;
+  font-size: 14px;
+  color: #555;
+}
+
+.login-form input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  transition: border-color 0.3s ease;
+}
+
+.login-form input:focus {
+  border-color: #2575fc;
+}
+
+/* Buttons */
+.btn-group {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+}
+
+.btn {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #fff;
+  font-size: 15px;
+  font-weight: bold;
+  transition: transform 0.2s, opacity 0.3s;
+  margin: 0 5px;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+.student-btn {
+  background: #88a3d3;
+  border: solid 1px rgb(52, 14, 179);
+  box-shadow: #2575fc;
+}
+
+.admin-btn {
+  background: #7cd299;
+  border: solid 1px rgb(52, 14, 179);
+  box-shadow: #2575fc;
+}
+
+/* Register link */
+.register-link {
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.register-link a {
+  color: #2575fc;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.register-link a:hover {
+  text-decoration: underline;
+}

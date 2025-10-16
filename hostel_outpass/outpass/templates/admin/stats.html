@@ -1,0 +1,96 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hostel Outpass Stats</title>
+    <link rel="stylesheet" href="{% static 'css/stats.css' %}"> <!-- use your admin CSS -->
+</head>
+<body>
+
+<aside class="admin-sidebar">
+    <ul>
+        <li><a href="{% url 'admin_dashboard' %}">Dashboard</a></li>
+        <li><a href="{% url 'admin_requests' %}">Student Requests</a></li>
+        <li><a href="{% url 'stats' %}" class="active">Statistics</a></li>
+        <li><a href="{% url 'logout' %}" class="logout-btn">Logout</a></li>
+    </ul>
+</aside>
+
+<main class="admin-main">
+    <h2>Hostel Outpass Requests Statistics</h2>
+
+    <form method="get" class="filter-form">
+        <label>Filter by:</label>
+        <select name="filter" onchange="this.form.submit()">
+            <option value="all" {% if filter_by|default:'all' == "all" %}selected{% endif %}>All</option>
+            <option value="day" {% if filter_by|default:'all' == "day" %}selected{% endif %}>Last 1 Day</option>
+            <option value="week" {% if filter_by|default:'all' == "week" %}selected{% endif %}>Last 1 Week</option>
+            <option value="month" {% if filter_by|default:'all' == "month" %}selected{% endif %}>Last 1 Month</option>
+            <option value="year" {% if filter_by|default:'all' == "year" %}selected{% endif %}>Last 1 Year</option>
+        </select>
+    </form>
+
+    <div class="summary">
+        <div>
+            <h3>Total Requests</h3>
+            <p>{{ total_count }}</p>
+        </div>
+        <div>
+            <h3>Approved</h3>
+            <p>{{ approved_count }}</p>
+        </div>
+        <div>
+            <h3>Rejected</h3>
+            <p>{{ rejected_count }}</p>
+        </div>
+        <div>
+            <h3>Pending</h3>
+            <p>{{ pending_count }}</p>
+        </div>
+    </div>
+
+    <table class="stats-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Register No</th>
+                <th>Branch</th>
+                <th>Department</th>
+                <th>Reason</th>
+                <th>From</th>
+                <th>To</th>
+                <th>Status</th>
+                <th>Rejection Reason</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for req in requests %}
+            <tr>
+                <td>{{ req.student_name }}</td>
+                <td>{{ req.register_number }}</td>
+                <td>{{ req.branch }}</td>
+                <td>{{ req.department }}</td>
+                <td>{{ req.reason }}</td>
+                <td>{{ req.from_time|date:"Y-m-d H:i" }}</td>
+                <td>{{ req.to_time|date:"Y-m-d H:i" }}</td>
+                <td>{{ req.status }}</td>
+                <td>
+                    {% if req.status == "Rejected" %}
+                        {{ req.reason_for_rejection }}
+                    {% else %}
+                        ---
+                    {% endif %}
+                </td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="9">No requests found.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</main>
+
+</body>
+</html>

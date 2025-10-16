@@ -1,0 +1,136 @@
+/* Body & Layout */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    display: flex;
+}
+
+/* Sidebar */
+aside {
+    width: 220px;
+    background: #2c3e50;
+    padding-top: 20px;
+    position: fixed;
+    height: 100vh;
+    transition: transform 0.3s ease-in-out;
+    z-index: 1000;
+}
+
+aside ul {
+    list-style: none;
+    padding: 0;
+}
+
+aside ul li {
+    margin: 15px 0;
+}
+
+aside ul li a {
+    display: block;
+    padding: 12px 20px;
+    color: #ecf0f1;
+    text-decoration: none;
+    transition: 0.3s;
+    border-left: 4px solid transparent;
+    font-weight: 500;
+}
+
+aside ul li a:hover,
+aside ul li a.active {
+    background: #34495e;
+    border-left: 4px solid #1abc9c;
+}
+
+/* Logout Button */
+.logout-btn {
+  color: #e74c3c !important;
+  font-weight: bold;
+}
+
+.logout-btn:hover {
+  background: #c0392b !important;
+}
+
+/* Main content */
+main {
+    margin-left: 240px;
+    padding: 20px;
+    width: calc(100% - 240px);
+}
+
+/* Page heading */
+h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #2c3e50;
+}
+
+/* Table styling */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+    box-shadow: 0px 2px 10px rgba(0,0,0,0.1);
+    margin-top: 20px;
+}
+
+table th, table td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+    font-size: 14px;
+}
+
+table th {
+    background-color: #3498db;
+    color: #fff;
+    font-weight: bold;
+}
+
+table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+table tr:hover {
+    background-color: #f1f1f1;
+}
+
+table td {
+    vertical-align: middle;
+}
+
+/* Status badges */
+td {
+    font-weight: 500;
+}
+
+td.status-approved {
+    color: #2ecc71;
+}
+
+td.status-rejected {
+    color: #e74c3c;
+}
+
+td.status-pending {
+    color: #f1c40f;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    aside {
+        width: 60px;
+    }
+    main {
+        margin-left: 70px;
+        width: calc(100% - 70px);
+    }
+}
+
+@media (max-width: 600px) {
+    table th, table td {
+        font-size: 12px;
+        padding: 8px;
+    }
+}

@@ -1,0 +1,172 @@
+/* -------------------- General -------------------- */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f6fa;
+    display: flex;
+}
+
+h2 {
+    color: #2f3640;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* -------------------- Sidebar -------------------- */
+aside {
+    width: 220px;
+    background: #2c3e50;
+    padding-top: 20px;
+    position: fixed;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.3s ease-in-out;
+    z-index: 1000;
+}
+
+aside ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+aside ul li a {
+    display: block;
+    padding: 14px 20px;
+    color: #ecf0f1;
+    text-decoration: none;
+    transition: 0.3s;
+    border-left: 4px solid transparent;
+    font-weight: 500;
+    border-radius: 0 5px 5px 0;
+}
+
+aside ul li a:hover,
+aside ul li a.active {
+    background: #34495e;
+    border-left: 4px solid #1abc9c;
+}
+
+/* Logout at bottom */
+aside ul.logout {
+    margin-top: auto;
+}
+
+.logout-btn {
+    color: #e74c3c !important;
+    font-weight: bold;
+}
+
+.logout-btn:hover {
+    background: #c0392b !important;
+}
+
+/* -------------------- Main Content -------------------- */
+main {
+    margin-left: 240px;
+    width: 100%;
+}
+
+form {
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.05);
+    max-width: 700px;
+    margin: auto;
+}
+
+label {
+    display: block;
+    margin-top: 25px;
+    color: #107dea;
+    font-weight:bolder;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="date"],
+textarea,
+select {
+    width: 100%;
+    padding: 10px 12px;
+    margin-top: 12px;
+    border-radius: 5px;
+    border: 1px solid #dcdde1;
+    box-sizing: border-box;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: #40739e;
+    outline: none;
+}
+
+/* -------------------- Time Selectors -------------------- */
+.time-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.time-group select {
+    width: 100%;
+    flex: 1;
+    padding: 8px 10px;
+}
+
+/* -------------------- Button -------------------- */
+button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    background-color: #40739e;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #2f3640;
+}
+
+/* -------------------- Messages -------------------- */
+.message {
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    font-weight: 500;
+}
+
+.message.success {
+    background-color: #44bd32;
+    color: white;
+}
+
+.message.error {
+    background-color: #e84118;
+    color: white;
+}
+
+/* -------------------- Responsive -------------------- */
+@media screen and (max-width: 768px) {
+    aside {
+        width: 180px;
+    }
+    main {
+        margin-left: 200px;
+        padding: 20px;
+    }
+    form {
+        padding: 20px;
+    }
+}

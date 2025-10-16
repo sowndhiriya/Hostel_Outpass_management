@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portal</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/student_form.css' %}">
+</head>
+<body>
+<aside>
+  <ul>
+    <li><a href="{% url 'student_form' %}" class="active">Request Outpass</a></li>
+    <li><a href="{% url 'student_status' %}">Status</a></li>
+    <li><a href="{% url 'logout' %}" class="logout-btn">Logout</a></li>
+  </ul>
+</aside>
+
+<main>
+  <h2>Outpass Request Form</h2>
+
+  <!-- Display messages -->
+  {% if messages %}
+    {% for message in messages %}
+      <div class="message {% if message.tags == 'success' %}success{% else %}error{% endif %}">
+        {{ message }}
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  <form method="POST">
+    {% csrf_token %}
+
+    <!-- User info -->
+    <label>Name</label>
+    <input type="text" value="{{ request.user.get_full_name }}" readonly>
+    <label>Email</label>
+    <input type="email" value="{{ request.user.email }}" readonly>
+    <label>Register Number</label>
+    <input type="text" name="register_number" value="{{ request.user.studentprofile.roll_number }}" readonly>
+    <label>Branch</label>
+    <input type="text" name="branch" value="{{ request.user.studentprofile.branch }}" readonly>
+    <label>Department</label>
+    <input type="text" name="department" value="{{ request.user.studentprofile.department }}" readonly>
+
+    <!-- Reason -->
+    <label>Reason for going out</label>
+    <textarea name="reason" rows="3" required></textarea>
+
+    <!-- Date -->
+    <label>Date</label>
+    <input type="date" name="date" required>
+
+    <!-- From Time -->
+    <label>From Time</label>
+    <div class="time-group">
+      <select name="from_hour">{% for h in hours %}<option>{{ h }}</option>{% endfor %}</select> :
+      <select name="from_minute">{% for m in minutes %}<option>{{ m }}</option>{% endfor %}</select>
+      <select name="from_ampm">{% for a in ampm %}<option>{{ a }}</option>{% endfor %}</select>
+    </div>
+
+    <!-- To Time -->
+    <label>To Time</label>
+    <div class="time-group">
+      <select name="to_hour">{% for h in hours %}<option>{{ h }}</option>{% endfor %}</select> :
+      <select name="to_minute">{% for m in minutes %}<option>{{ m }}</option>{% endfor %}</select>
+      <select name="to_ampm">{% for a in ampm %}<option>{{ a }}</option>{% endfor %}</select>
+    </div>
+
+    <button type="submit">Submit Request</button>
+  </form>
+</main>
+</body>
+</html>

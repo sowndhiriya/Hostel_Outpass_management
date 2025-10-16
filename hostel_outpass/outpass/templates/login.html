@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Hostel Outpass - Login</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+<body style="background: url('../static/images/college.jpg') no-repeat center center/cover;">
+  <div class="login-container">
+    <h2>🔑 Hostel Outpass Login</h2>
+
+    {% if messages %}
+      <div class="messages">
+        {% for msg in messages %}
+          <p class="message">{{ msg }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <form method="post" class="login-form">
+      {% csrf_token %}
+      <label>Username</label>
+      <input type="text" name="username" placeholder="Enter your username" required>
+
+      <label>Password</label>
+      <input type="password" name="password" placeholder="Enter your password" required>
+
+      <div class="btn-group">
+        <button type="submit" name="role" value="student" class="btn student-btn">Student Login</button>
+        <button type="submit" name="role" value="admin" class="btn admin-btn">Admin Login</button>
+      </div>
+    </form>
+
+    <p class="register-link">New student? <a href="{% url 'register' %}">Register here</a></p>
+  </div>
+</body>
+</html>

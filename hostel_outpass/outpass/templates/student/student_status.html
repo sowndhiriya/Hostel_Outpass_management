@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Outpass Status</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/student_status.css' %}">
+</head>
+<body>
+<aside>
+  <ul>
+    <li><a href="{% url 'student_form' %}">Request Outpass</a></li>
+    <li><a href="{% url 'student_status' %}" class="active">Status</a></li>
+    <li><a href="{% url 'logout' %}" class="logout-btn">Logout</a></li>
+  </ul>
+</aside>
+
+<main>
+  <h2>My Outpass Requests</h2>
+  <table>
+    <tr>
+      <th>Reason</th>
+      <th>Date</th>
+      <th>Time</th>
+      <th>Status</th>
+      <th>Rejection Reason</th>
+    </tr>
+    {% for req in requests %}
+    <tr>
+      <td>{{ req.reason }}</td>
+      <td>{{ req.from_time|date:"Y-m-d" }}</td>
+      <td>{{ req.from_time|time:"h:i A" }} - {{ req.to_time|time:"h:i A" }}</td>
+      <td>{{ req.status }}</td>
+      <td>
+  {% if req.status == "Rejected" %}
+    {{ req.reason_for_rejection|default_if_none:"Not provided" }}
+  {% else %}
+    ---
+  {% endif %}
+</td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="9">No outpass requests submitted yet.</td>
+    </tr>
+    {% endfor %}
+  </table>
+</main>
+</body>
+</html>
